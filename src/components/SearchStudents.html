@@ -1,0 +1,94 @@
+<div class="dp-page">
+  <div class="dp-page-heading">
+    <h1 class="dp-page-title">بحث الطلاب</h1>
+  </div>
+
+  <v-card class="dp-search-card dp-input-form" elevation="1">
+    <v-card-text>
+      <v-row><v-col cols="12" sm="12" md="12" lg="12">Search Students Page viewing </v-col></v-row>
+      <v-row>
+        <v-col cols="12" md="3">
+          <v-text-field
+            label="الاسم الأول"
+            density="compact"
+            variant="outlined"
+            hide-details="auto"
+            v-model="std.firstName"
+          />
+        </v-col>
+        <v-col cols="12" sm="12" md="12" lg="3">
+          <v-btn prepend-icon="$vuetify" variant="outlined" @click="search()"> بحث </v-btn>
+        </v-col>
+      </v-row>
+      <v-row>
+        <v-col cols="12" sm="12" md="12" lg="12">
+          <v-data-table-server
+            v-model:items-per-page="dataTableOptions.itemsPerPage"
+            v-model:page="dataTableOptions.page"
+            :headers="headers"
+            :items-length="dataTableOptions.totalElements"
+            :items="allStudents"
+            @update:options="search"
+          >
+            <template v-slot:no-data>
+              <div class="dp-search-empty">
+                <v-icon size="42" color="#9eaaa5"> mdi-alert-circle-outline </v-icon>
+                <div class="dp-search-empty-title">لا توجد بيانات</div>
+              </div>
+            </template>
+
+            <template v-slot:item.custGender="{ item }">
+              {{ item.gender == 'M'?'ذكر':'أنثى' }}
+            </template>
+
+            <!-- <template v-slot:item.view="{ item }">
+              <v-btn
+                title="عرض"
+                @click="view(item)"
+                size="small"
+                icon
+                variant="tonal"
+                density="comfortable"
+                color="success"
+              >
+                <v-icon>mdi-eye-outline</v-icon>
+              </v-btn>
+            </template>
+
+            <template v-slot:item.update="{ item }">
+              <v-btn
+                title="تعديل"
+                @click="edit(item)"
+                size="small"
+                icon
+                variant="tonal"
+                density="comfortable"
+                color="warning"
+                v-if="showEditEmergencyBtn(item)"
+              >
+                <v-icon>mdi-lead-pencil</v-icon>
+              </v-btn>
+            </template>
+
+            <template v-slot:item.delete="{ item }">
+              <v-btn
+                title="حذف"
+                @click="deleteEmergency(item)"
+                size="small"
+                icon
+                variant="tonal"
+                density="comfortable"
+                v-if="showDeleteEmergencyBtn(item)"
+                color="error"
+              >
+                <v-icon>mdi-trash-can-outline</v-icon>
+              </v-btn>
+            </template> -->
+          </v-data-table-server>
+        </v-col>
+      </v-row>
+    </v-card-text>
+
+    <v-card-actions class="pt-4 d-flex flex-wrap align-center justify-end ga-2"> </v-card-actions>
+  </v-card>
+</div>
